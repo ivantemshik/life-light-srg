@@ -46,10 +46,10 @@ function ll_lead_text(array $lead): string
     $lines = [
         ($lead['timing'] === 'urgent' ? '🔥 <b>Срочно</b> · ' : '') . (LL_STATUS_MARK[$lead['status']] ?? '') . ' <b>Заявка №' . $lead['id'] . '</b> · ' . ll_esc(LL_STATUSES[$lead['status']] ?? $lead['status']),
         '',
-        '<b>Имя:</b> ' . ll_esc($lead['name']),
-        '<b>Контакт:</b> ' . ll_contact_link($lead['contact']),
-        '<b>Объект:</b> ' . ll_esc(LL_SEGMENTS[$lead['segment']] ?? $lead['segment']),
     ];
+    if ($lead['name'] !== '') $lines[] = '<b>Имя:</b> ' . ll_esc($lead['name']);
+    $lines[] = '<b>Контакт:</b> ' . ll_contact_link($lead['contact']);
+    $lines[] = '<b>Объект:</b> ' . ll_esc(LL_SEGMENTS[$lead['segment']] ?? $lead['segment']);
     if ($lead['zones'] !== '') $lines[] = '<b>Что подсветить:</b> ' . ll_esc(implode(', ', array_map(fn($z) => LL_ZONES[$z] ?? $z, explode(',', $lead['zones']))));
     if ($lead['timing'] !== '') $lines[] = '<b>Когда:</b> ' . ll_esc(LL_TIMINGS[$lead['timing']] ?? $lead['timing']);
     if ($lead['comment'] !== '') $lines[] = '<b>Комментарий:</b> ' . ll_esc($lead['comment']);
@@ -244,7 +244,8 @@ function ll_list_text(array $leads, string $title): string
     if (!$leads) return "$title: пусто.";
     $lines = ["<b>$title</b>"];
     foreach ($leads as $l) {
-        $lines[] = (LL_STATUS_MARK[$l['status']] ?? '') . " №{$l['id']} " . ll_esc($l['name']) . ', ' . ll_esc(LL_SEGMENTS[$l['segment']] ?? $l['segment']) . ', ' . ll_fmt_time($l['created_at'])
+        $leadLabel = $l['name'] !== '' ? ll_esc($l['name']) : ll_contact_link($l['contact']);
+        $lines[] = (LL_STATUS_MARK[$l['status']] ?? '') . " №{$l['id']} " . $leadLabel . ', ' . ll_esc(LL_SEGMENTS[$l['segment']] ?? $l['segment']) . ', ' . ll_fmt_time($l['created_at'])
             . ($l['manager'] !== '' ? ', ' . ll_esc($l['manager']) : '') . ". /lead_{$l['id']}";
     }
     return implode("\n", $lines);

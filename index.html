@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05080f">
   <title>Подсветка дома под ключ в Москве и области | Жизнь — Свет</title>
-  <meta name="description" content="Подсветка домов, садов, фасадов и новогоднее оформление под ключ в Москве и Московской области. Визуализация и смета по фото бесплатно в день обращения. Гарантия 12 месяцев.">
+  <meta name="description" content="Подсветка домов, садов, фасадов и новогоднее оформление под ключ в Москве и Московской области. Визуализация и смета по фото бесплатно в день обращения. Гарантия 3 года.">
   <meta property="og:title" content="Подсветка дома под ключ | Жизнь — Свет">
   <meta property="og:description" content="Пришлите фото фасада: в тот же день покажем визуализацию и смету. Москва и Московская область.">
   <meta property="og:type" content="website">
@@ -20,12 +20,12 @@
   <link rel="preload" href="/assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/hero-house-mobile.webp" as="image" media="(max-width: 900px)">
   <link rel="preload" href="/assets/hero-house.webp" as="image" media="(min-width: 901px)">
-  <link rel="stylesheet" href="/style.css?v=20261112b">
-  <link rel="stylesheet" href="/mobile.css?v=20261112b" media="(max-width: 1100px)">
+  <link rel="stylesheet" href="/style.css?v=20261127a">
+  <link rel="stylesheet" href="/mobile.css?v=20261127a" media="(max-width: 1100px)">
   <script>(function (d) { var t; try { t = localStorage.getItem('ll-theme'); } catch (e) {} if (t !== 'dark' && t !== 'light') t = 'dark'; d.dataset.theme = t; d.classList.add('js'); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#05080f' : '#f1e9dc'; })(document.documentElement);</script>
-  <script src="/config.js?v=20261112b"></script>
-  <script src="/metrika.js?v=20261112b" defer></script>
-  <script src="/app.js?v=20261112b" defer></script>
+  <script src="/config.js?v=20261127a"></script>
+  <script src="/metrika.js?v=20261118a" defer></script>
+  <script src="/app.js?v=20261129a" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Жизнь — Свет","description":"Архитектурная, декоративная и новогодняя подсветка домов, садов и фасадов под ключ","email":"info@life-light.ru","telephone":"+7 985 928-37-99","areaServed":["Москва","Московская область"],"address":{"@type":"PostalAddress","streetAddress":"Пресненская наб., д. 12, пом. 2н","addressLocality":"Москва","addressCountry":"RU"},"legalName":"ООО «ГК ВЕСЬ МИР»","taxID":"9703174864","sameAs":["https://t.me/LifeLight_ru"]}</script>
 </head>
 <body>
@@ -38,6 +38,7 @@
         <div class="hero-sky" aria-hidden="true"></div>
         <header class="header">
           <a class="wordmark" href="#" aria-label="Жизнь — Свет, на главную"><b>жизнь</b><i aria-hidden="true"></i><span>свет</span></a>
+          <a class="header-channel" href="https://t.me/LifeLight_ru" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал Жизнь — Свет"><img src="/assets/telegram-logo.svg" width="44" height="44" alt=""></a>
           <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
           <nav id="navigation" class="navigation" aria-label="Основная навигация">
             <a href="#segments">Услуги</a><a href="#projects">Проекты</a><a href="#price">Цены</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
@@ -46,12 +47,29 @@
         </header>
         <div class="hero-copy">
           <h1 id="hero-title">Подсветка дома<br> и участка под ключ</h1>
-          <p>Пришлите фото фасада: в тот же день покажем<br class="desktop-break"> визуализацию и смету. Москва и область.</p>
-          <a class="button button--dark" href="#request">Рассчитать по фото</a>
+          <p>Покажем визуализацию и смету в день<br class="desktop-break"> получения фото. Москва и область.</p>
+          <form class="lead-form lead-form--inline" data-lead-form aria-label="Узнать стоимость подсветки" method="post" novalidate>
+            <div class="lead-fields">
+              <div class="field">
+                <label class="sr-only" for="hero-lead-contact">Телефон</label>
+                <input class="input" id="hero-lead-contact" name="contact" type="tel" autocomplete="tel" maxlength="80" placeholder="+7 900 000-00-00" required>
+                <p class="help" id="hero-lead-contact-help"></p>
+              </div>
+              <button class="button button--dark" type="submit" disabled>Узнать стоимость</button>
+            </div>
+            <div class="field-check">
+              <input type="checkbox" id="hero-lead-consent" name="consent" required>
+              <label for="hero-lead-consent">Даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a></label>
+              <p class="help" id="hero-lead-consent-help"></p>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="hero-lead-website">Сайт</label><input id="hero-lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="form-status" role="status" tabindex="-1"></p>
+          </form>
+          <a class="hero-phone" href="tel:+79859283799">+7 985 928-37-99</a>
         </div>
         <div class="stats" aria-label="О компании в цифрах">
           <div class="stat"><img src="/assets/hero-small.webp" width="48" height="48" alt="" aria-hidden="true"><div class="stat-value">1 <span>ч</span></div><p>ответ на заявку</p></div>
-          <div class="stat"><img src="/assets/spotlight-small.webp" width="48" height="48" alt="" aria-hidden="true"><div class="stat-value">12 <span>мес.</span></div><p>гарантия по&nbsp;договору</p></div>
+          <div class="stat"><img src="/assets/spotlight-small.webp" width="48" height="48" alt="" aria-hidden="true"><div class="stat-value">3 <span>года</span></div><p>гарантия по&nbsp;договору</p></div>
           <div class="stat"><img src="/assets/garden-small.webp" width="48" height="48" alt="" aria-hidden="true"><div class="stat-value">24 <span>ч</span></div><p>приори&shy;тетный<br>монтаж</p></div>
         </div>
       </div>
@@ -61,7 +79,7 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-concept">
-        <div class="about-copy"><h2 id="about-title">Свет, продуманный<br>до детали</h2><p>Подсвечиваем фасады, деревья, террасы и входные группы. Сами проектируем, подбираем уличное оборудование и монтируем: одна команда от замера до запуска. Вы заранее видите результат на визуализации.</p></div>
+        <div class="about-copy"><h2 id="about-title">Свет, продуманный<br>до детали</h2><p><strong>Занимаемся подсветкой с 2018 года.</strong> Работаем с фасадами, деревьями, террасами и входными группами. Сами проектируем, подбираем оборудование и монтируем. Результат заранее показываем на визуализации.</p></div>
         <img class="architecture-sketch architecture-sketch--day" src="/assets/sketch.webp" width="1536" height="864" loading="lazy" alt="Архитектурный эскиз двухэтажного дома с тонкими золотистыми линиями подсветки"><img class="architecture-sketch architecture-sketch--night" src="/assets/sketch-night-drawn.webp" width="1536" height="864" loading="lazy" alt="Ночной эскиз двухэтажного дома: светлые линии на чёрном фоне, тёплая контурная подсветка кровли, окон, деревьев и ступеней">
       </div>
       <div class="features">
@@ -83,7 +101,26 @@
         <span class="compare-tag compare-tag--after" aria-hidden="true">С подсветкой</span>
         <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Сравнить дом без подсветки и с подсветкой">
       </div>
-      <div class="ba-cta"><p>Пришлите фото своего дома: в тот же день покажем его с подсветкой.</p><a class="button button--dark" href="#request">Показать мой дом с подсветкой</a></div>
+      <div class="ba-cta">
+        <p>Пришлите фото своего дома: в тот же день покажем его с подсветкой.</p>
+        <form class="lead-form lead-form--inline" data-lead-form aria-label="Обсудить подсветку для своего дома" method="post" novalidate>
+          <div class="lead-fields">
+            <div class="field">
+              <label class="sr-only" for="compare-lead-contact">Телефон</label>
+              <input class="input" id="compare-lead-contact" name="contact" type="tel" autocomplete="tel" maxlength="80" placeholder="+7 900 000-00-00" required>
+              <p class="help" id="compare-lead-contact-help"></p>
+            </div>
+            <button class="button button--dark" type="submit" disabled>Обсудить проект</button>
+          </div>
+          <div class="field-check">
+            <input type="checkbox" id="compare-lead-consent" name="consent" required>
+            <label for="compare-lead-consent">Даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a></label>
+            <p class="help" id="compare-lead-consent-help"></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="compare-lead-website">Сайт</label><input id="compare-lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="form-status" role="status" tabindex="-1"></p>
+        </form>
+      </div>
       <div class="ba-bottom">
         <dl class="ba-facts">
           <div><dt>Зоны</dt><dd>Кровля дома и навеса, вход, фасад</dd></div>
@@ -108,6 +145,7 @@
               <li><h3 class="seg-name">Деревья и сад</h3><p class="seg-text">Уличные гирлянды, неон и динамические эффекты</p></li>
               <li><h3 class="seg-name">Терраса и беседка</h3><p class="seg-text">Белт-лайт и мягкий свет для вечеров круглый год</p></li>
               <li><h3 class="seg-name">Новый год</h3><p class="seg-text">Бахрома, занавесы, сетки, «лёд», ёлки и фигуры</p></li>
+              <li><h3 class="seg-name">Украшение входных групп</h3><p class="seg-text">Световой декор для входов в магазины, рестораны и торговые центры</p></li>
             </ol>
             <a class="text-link" href="#request" data-preset-segment="home">Рассчитать для дома <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
           </div>
@@ -139,19 +177,49 @@
         <button class="project-card" type="button" data-project="10" aria-label="Посмотреть проект: Фасад"><img src="/assets/project-contour.webp" width="800" height="600" loading="lazy" alt="Реальный проект: тонкая контурная подсветка одноэтажного дома"><span class="project-caption">Фасад <span class="circle-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span></span></button>
         <button class="project-card" type="button" data-project="11" aria-label="Посмотреть проект: Терраса"><img src="/assets/project-terrace.webp" width="1418" height="899" loading="lazy" alt="Реальный проект: световая бахрома по периметру кровли и террасы"><span class="project-caption">Терраса <span class="circle-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span></span></button>
       </div>
-      <div class="projects-bottom"><button class="button button--dark" type="button" id="portfolio-toggle" aria-haspopup="dialog">Все проекты</button><div class="slider-controls"><button class="round-button" type="button" id="project-prev" aria-label="Предыдущие проекты"><svg class="icon" aria-hidden="true"><use href="#chevron-left"/></svg></button><button class="round-button" type="button" id="project-next" aria-label="Следующие проекты"><svg class="icon" aria-hidden="true"><use href="#chevron-right"/></svg></button></div></div>
+      <div class="projects-bottom">
+        <button class="button projects-bottom__all" type="button" id="portfolio-toggle" aria-haspopup="dialog">Все проекты</button>
+        <div class="slider-controls"><button class="round-button" type="button" id="project-prev" aria-label="Предыдущие проекты"><svg class="icon" aria-hidden="true"><use href="#chevron-left"/></svg></button><button class="round-button" type="button" id="project-next" aria-label="Следующие проекты"><svg class="icon" aria-hidden="true"><use href="#chevron-right"/></svg></button></div>
+        <form class="lead-form lead-form--inline" data-lead-form aria-label="Обсудить свой проект подсветки" method="post" novalidate>
+          <div class="lead-fields">
+            <div class="field">
+              <label class="sr-only" for="projects-lead-contact">Телефон</label>
+              <input class="input" id="projects-lead-contact" name="contact" type="tel" autocomplete="tel" maxlength="80" placeholder="+7 900 000-00-00" required>
+              <p class="help" id="projects-lead-contact-help"></p>
+            </div>
+            <button class="button button--dark" type="submit" disabled>Обсудить проект</button>
+          </div>
+          <div class="field-check">
+            <input type="checkbox" id="projects-lead-consent" name="consent" required>
+            <label for="projects-lead-consent">Даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a></label>
+            <p class="help" id="projects-lead-consent-help"></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="projects-lead-website">Сайт</label><input id="projects-lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="form-status" role="status" tabindex="-1"></p>
+        </form>
+      </div>
     </section>
-    <section class="intro-video section-inset" id="video" aria-labelledby="video-title">
-      <div class="intro-video__copy"><h2 id="video-title">Свет, который становится частью дома</h2><p>Минута о том, что стоит за красотой: расчёт нагрузки, подключение, аккуратная прокладка кабелей и настройка управления. Снимали на одном из наших самых масштабных объектов.</p><button class="text-link" type="button" data-project="0">Фото этого дома <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></button></div>
-      <video class="intro-video__player" controls playsinline preload="none" poster="/assets/video-life-light-poster.webp" width="720" height="1280" aria-label="Видео о компании «Жизнь — Свет»: подсветка коттеджа и монтаж"><source src="/assets/video-life-light.mp4" type="video/mp4"></video>
+    <section class="reviews section-inset" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-heading">
+        <h2 id="reviews-title">Отзывы клиентов</h2>
+        <a class="text-link" href="https://life-light.ru/#5" target="_blank" rel="noopener noreferrer">Полные отзывы <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      </div>
+      <ul class="review-grid" role="list">
+        <li><figure><blockquote>«Дом получился как с открытки»</blockquote><figcaption>Алексей</figcaption></figure></li>
+        <li><figure><blockquote>«третий сезон, как новые»</blockquote><figcaption>Марина</figcaption></figure></li>
+        <li><figure><blockquote>«Соседи подходят, спрашивают, кто делал»</blockquote><figcaption>Евгений</figcaption></figure></li>
+        <li><figure><blockquote>«через два дня уже всё горело»</blockquote><figcaption>Татьяна</figcaption></figure></li>
+        <li><figure><blockquote>«Успели до праздников»</blockquote><figcaption>Дмитрий</figcaption></figure></li>
+      </ul>
     </section>
+
     <section class="services section-inset" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Что входит в работу</h2>
       <div class="service-grid">
         <button class="service-card" type="button" data-service="0"><h3>Визуализация</h3><p>Бесплатно по фото, в день обращения: несколько вариантов и смета.</p><span class="service-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span><span class="service-more" aria-hidden="true">Подробнее</span><span class="sr-only">Подробнее о визуализации</span></button>
         <button class="service-card service-card--dark" type="button" data-service="1"><h3>Подбор оборудования</h3><p>Уличные гирлянды, неон и профили под задачу, стиль и бюджет.</p><span class="service-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span><span class="service-more" aria-hidden="true">Подробнее</span><span class="sr-only">Подробнее о подборе оборудования</span></button>
         <button class="service-card" type="button" data-service="2"><h3>Монтаж</h3><p>Электрики с допусками к высоте, крепёж под материал фасада.</p><span class="service-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span><span class="service-more" aria-hidden="true">Подробнее</span><span class="sr-only">Подробнее о монтаже</span></button>
-        <button class="service-card service-card--dark" type="button" data-service="3"><h3>Гарантия</h3><p>12 месяцев на оборудование и работы, условия в договоре.</p><span class="service-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span><span class="service-more" aria-hidden="true">Подробнее</span><span class="sr-only">Подробнее о гарантии</span></button>
+        <button class="service-card service-card--dark" type="button" data-service="3"><h3>Гарантия</h3><p>3 года на оборудование и работы, условия в договоре.</p><span class="service-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></span><span class="service-more" aria-hidden="true">Подробнее</span><span class="sr-only">Подробнее о гарантии</span></button>
       </div>
     </section>
 
@@ -165,7 +233,7 @@
         <div><dt>визуализация и смета по фото</dt><dd>Бесплатно</dd></div>
         <div><dt>стоимость фиксируем до начала работ</dt><dd>В договоре</dd></div>
         <div><dt>оплата после выполнения работ</dt><dd>По факту</dd></div>
-        <div><dt>гарантия на оборудование и работы</dt><dd>12 мес.</dd></div>
+        <div><dt>гарантия на оборудование и работы</dt><dd>3 года</dd></div>
       </dl>
       <div class="price-factors">
         <div class="price-factors-head">
@@ -183,87 +251,83 @@
     </section>
 
     <section class="process section-inset" aria-labelledby="process-title"><h2 id="process-title">Три шага до <span class="keep-together">нового света</span></h2><ol class="step-grid" role="list">
-      <li><span class="step-number">01</span><div><h3>Фото объекта</h3><p>Пришлите фото фасада через форму или в Telegram. Ответим в течение часа.</p></div></li>
+      <li><span class="step-number">01</span><div><h3>Заявка и фото</h3><p>Оставьте телефон. В течение часа менеджер позвонит и попросит фото объекта.</p></div></li>
       <li><span class="step-number">02</span><div><h3>Визуализация и смета</h3><p>В тот же день покажем варианты подсветки и предварительную смету.</p></div></li>
       <li><span class="step-number">03</span><div><h3>Договор и монтаж</h3><p>Фиксируем цену в договоре. 8 из 10 объектов монтируем за день, оплата по факту.</p></div></li>
     </ol></section>
 
+    <section class="intro-video section-inset" id="video" aria-labelledby="video-title">
+      <div class="intro-video__copy"><h2 id="video-title">Свет, который становится частью дома</h2><p>Минута о том, что стоит за красотой: расчёт нагрузки, подключение, аккуратная прокладка кабелей и настройка управления. Снимали на одном из наших самых масштабных объектов.</p><button class="text-link" type="button" data-project="0">Фото этого дома <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></button></div>
+      <div class="intro-video__media">
+        <div class="slider-controls intro-video__controls" hidden>
+          <button class="round-button" type="button" id="video-prev" aria-label="Предыдущее видео" aria-controls="video-track" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#chevron-left"/></svg></button>
+          <button class="round-button" type="button" id="video-next" aria-label="Следующее видео" aria-controls="video-track"><svg class="icon" aria-hidden="true"><use href="#chevron-right"/></svg></button>
+        </div>
+        <div class="intro-video__track" id="video-track" role="group" aria-roledescription="карусель" aria-label="Видео с объектов" tabindex="0">
+          <video class="intro-video__player" data-video-id="company_intro" controls playsinline preload="none" poster="/assets/project-video-1.webp?v=20261124a" width="720" height="1280" aria-label="Видео о компании «Жизнь — Свет»: подсветка коттеджа и монтаж">
+            <source src="/assets/video-life-light.mp4" type="video/mp4">
+          </video>
+          <video class="intro-video__player" data-video-id="business_decor" controls playsinline preload="none" poster="/assets/project-video-2.webp?v=20261124a" width="720" height="1280" aria-label="Праздничное оформление для бизнеса: входные группы и торговые центры">
+            <source src="/assets/project-video-2.mp4" type="video/mp4">
+          </video>
+          <video class="intro-video__player" data-video-id="mall_facade" controls playsinline preload="none" poster="/assets/project-video-3.webp?v=20261124a" width="720" height="1280" aria-label="Контурная подсветка фасада торгового центра">
+            <source src="/assets/project-video-3.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
     <section class="faq section-inset" id="faq" aria-labelledby="faq-title"><div class="faq-heading"><h2 id="faq-title">О свете —<br> по существу</h2><p>Ответы на вопросы, с которых обычно начинается проект.</p></div><div class="faq-list">
       <details data-faq="price"><summary>Сколько стоит подсветка дома?<span class="plus" aria-hidden="true"></span></summary><p>Цену считаем индивидуально: она зависит от размера фасада и длины контуров, оборудования, высоты и сложности монтажа. Визуализацию и предварительную смету готовим бесплатно, итоговую сумму фиксируем в договоре. Оплата по факту выполнения.</p></details>
       <details data-faq="facade_safety"><summary>Не повредите фасад при монтаже?<span class="plus" aria-hidden="true"></span></summary><p>Крепёж и тросовую систему подбираем с учётом материала фасада, отделку не повреждаем. Монтируют электрики с допусками к высотным работам и опытом от трёх лет.</p></details>
-      <details data-faq="photo_estimate"><summary>Можно рассчитать стоимость по фотографии?<span class="plus" aria-hidden="true"></span></summary><p>Да. Пришлите фото фасада или участка через форму на сайте или в Telegram и расскажите, что хотите подсветить. Подготовим несколько вариантов визуализации и предварительную смету.</p></details>
+      <details data-faq="photo_estimate"><summary>Можно рассчитать стоимость по фотографии?<span class="plus" aria-hidden="true"></span></summary><p>Да. Оставьте телефон, и менеджер позвонит и попросит фото фасада или участка. Фото также можно прислать сразу в Telegram. Подготовим несколько вариантов визуализации и предварительную смету.</p></details>
       <details data-faq="frost_snow"><summary>Выдержит ли подсветка мороз и снег?<span class="plus" aria-hidden="true"></span></summary><p>Для улицы ставим гирлянды профессионального класса с защитой IP65 и выше, каучуковый провод вместо ПВХ и анодированный алюминиевый профиль.</p></details>
       <details data-faq="install_time"><summary>Сколько времени занимает монтаж?<span class="plus" aria-hidden="true"></span></summary><p>Восемь монтажей из десяти выполняем за один день. Сложным объектам может потребоваться от двух до пяти дней. Есть приоритетный монтаж за 24 часа; дату начала согласуем после оценки объекта.</p></details>
       <details data-faq="decor_removal"><summary>Кто снимет новогоднее оформление?<span class="plus" aria-hidden="true"></span></summary><p>Мы. Декор можно взять в аренду: доставку, сборку и демонтаж берём на себя.</p></details>
       <details data-faq="festive_only"><summary>Делаете только праздничное оформление?<span class="plus" aria-hidden="true"></span></summary><p>Работаем и с сезонным, и с круглогодичным освещением. Подсвечиваем фасады, входные группы, деревья, террасы и беседки. К праздникам устанавливаем гирлянды, световые фигуры, арки и фотозоны.</p></details>
       <details data-faq="smartphone_control"><summary>Можно управлять светом со смартфона?<span class="plus" aria-hidden="true"></span></summary><p>Да. Подбираем управление под ваш сценарий: обычный или беспроводной выключатель, пульт, реле-таймер, приложение или голос через Яндекс Станцию и Марусю. Свет может сам включаться вечером и гаснуть ночью.</p></details>
-      <details data-faq="warranty"><summary>Как действует гарантия?<span class="plus" aria-hidden="true"></span></summary><p>Гарантия 12 месяцев на оборудование и работы. Условия и объём гарантийного обслуживания фиксируем в договоре. После окончания гарантии можно заказать сервисное обслуживание.</p></details>
+      <details data-faq="warranty"><summary>Как действует гарантия?<span class="plus" aria-hidden="true"></span></summary><p>Гарантия на оборудование и работы — 3 года. Условия и объём гарантийного обслуживания фиксируем в договоре. После окончания гарантии можно заказать сервисное обслуживание.</p></details>
       <details data-faq="geography"><summary>В каких районах вы работаете?<span class="plus" aria-hidden="true"></span></summary><p>В Москве и по всей Московской области. Выезд, замер, проектирование и монтаж выполняет одна команда. Для первичного расчёта достаточно фотографий объекта.</p></details>
     </div></section>
 
     <section class="request soft-panel" id="request" aria-labelledby="request-title">
       <div class="request-copy">
         <h2 id="request-title">Рассчитаем подсветку<br>по фото</h2>
-        <p>Ответьте на пару вопросов и приложите фото фасада. Покажем варианты и смету, ответим в течение часа.</p>
+        <p>Оставьте телефон. Менеджер позвонит в течение часа, уточнит задачу и попросит фото для расчёта.</p>
         <ul class="request-facts">
           <li>Визуализация и смета бесплатно</li>
           <li>Цена фиксируется в договоре</li>
           <li>Оплата по факту выполнения</li>
         </ul>
       </div>
-      <form class="lead-form" id="lead-form" novalidate>
-        <fieldset class="chips">
-          <legend>Что подсвечиваем</legend>
-          <div class="chips-row">
-            <input type="radio" name="segment" id="seg-home" value="home"><label for="seg-home">Частный дом</label>
-            <input type="radio" name="segment" id="seg-biz" value="business"><label for="seg-biz">Кафе, магазин, офис</label>
-            <input type="radio" name="segment" id="seg-mall" value="mall"><label for="seg-mall">ТЦ или БЦ</label>
-            <input type="radio" name="segment" id="seg-other" value="other"><label for="seg-other">Другое</label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <span class="field-label" id="f-photos-label">Фото фасада или участка, до 5 штук</span>
-          <label class="drop" for="f-photos">
-            <input class="drop-input" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="f-photos-label" aria-describedby="f-photos-help">
-            <span class="drop-text">Выбрать фото</span>
-          </label>
-          <ul class="thumbs" id="f-thumbs" aria-label="Выбранные фото"></ul>
-          <p class="help" id="f-photos-help">Необязательно, но так смета будет точнее.</p>
-        </div>
-        <div class="field-row">
+      <form class="lead-form" id="lead-form" data-lead-form aria-label="Заявка на расчёт подсветки" method="post" novalidate>
+        <div class="lead-fields">
           <div class="field">
-            <label class="field-label" for="f-name">Имя</label>
-            <input class="input" id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-required="true">
-            <p class="help" id="f-name-help"></p>
-          </div>
-          <div class="field">
-            <label class="field-label" for="f-contact">Телефон или Telegram</label>
-            <input class="input" id="f-contact" name="contact" type="text" autocomplete="tel" maxlength="80" placeholder="+7 900 000-00-00 или @ник" required aria-required="true">
+            <label class="sr-only" for="f-contact">Телефон</label>
+            <input class="input" id="f-contact" name="contact" type="tel" autocomplete="tel" maxlength="80" placeholder="+7 900 000-00-00" required>
             <p class="help" id="f-contact-help"></p>
           </div>
-        </div>
-        <div class="field">
-          <label class="field-label" for="f-comment">Комментарий</label>
-          <textarea class="input" id="f-comment" name="comment" rows="2" maxlength="1500" placeholder="Район, пожелания, к какой дате"></textarea>
+          <button class="button button--dark" type="submit" disabled>Обсудить проект</button>
         </div>
         <div class="field-check">
-          <input type="checkbox" id="f-consent" name="consent" required aria-required="true">
-          <label for="f-consent">Даю <a href="/consent/" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank">политику конфиденциальности</a></label>
+          <input type="checkbox" id="f-consent" name="consent" required>
+          <label for="f-consent">Даю <a href="/consent/" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy/" target="_blank" rel="noopener noreferrer">политику конфиденциальности</a></label>
+          <p class="help" id="f-consent-help"></p>
         </div>
-        <p class="help" id="f-consent-help"></p>
         <div class="hp" aria-hidden="true"><label for="f-website">Сайт</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="form-foot">
-          <button class="button button--dark" type="submit" id="f-submit">Получить расчёт</button>
-          <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
-        </div>
+        <p class="form-status" role="status" tabindex="-1"></p>
       </form>
     </section>
 
     <section class="contact soft-panel" id="contact" aria-labelledby="contact-title"><div class="contact-copy"><h2 id="contact-title">У каждого дома<br>свой свет.</h2><p>Удобнее в мессенджере? Пришлите фото дома в Telegram, ответим в течение часа.</p><a class="button button--dark" href="https://t.me/lifelightlife" target="_blank" rel="noopener noreferrer">Обсудить в Telegram</a><a class="contact-email contact-phone" href="tel:+79859283799">+7 985 928-37-99 <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a><a class="contact-email" href="mailto:info@life-light.ru">info@life-light.ru <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a><a class="contact-email contact-channel" href="https://t.me/LifeLight_ru" target="_blank" rel="noopener noreferrer">Telegram-канал @LifeLight_ru <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a><div class="contact-location"><span class="location-dot"></span>Москва и Московская область</div></div><div class="contact-image"><img src="/assets/case-panorama-house-6.webp" width="1448" height="1086" loading="lazy" alt="Реальный объект: загородный дом вечером, тёплая световая бахрома по кровле и террасе"></div></section>
 
-    <footer class="footer"><div class="footer-top"><a class="wordmark" href="#" aria-label="Жизнь — Свет, на главную"><b>жизнь</b><i aria-hidden="true"></i><span>свет</span></a><p>Подсветка домов и бизнеса<br>в Москве и области.</p><a class="footer-channel footer-phone" href="tel:+79859283799">+7 985 928-37-99</a><a class="footer-channel" href="https://t.me/LifeLight_ru" target="_blank" rel="noopener noreferrer">Telegram-канал <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a><a href="#" class="back-to-top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Жизнь — Свет</span><span>ООО «ГК ВЕСЬ МИР» · ИНН 9703174864 · ОГРН 1247700186722</span><a href="/privacy/">Политика конфиденциальности</a></div></footer>
+    <footer class="footer"><div class="footer-top"><a class="wordmark" href="#" aria-label="Жизнь — Свет, на главную"><b>жизнь</b><i aria-hidden="true"></i><span>свет</span></a><p>Подсветка домов и бизнеса<br>в Москве и области.</p><a class="footer-channel footer-phone" href="tel:+79859283799">+7 985 928-37-99</a><a class="footer-channel" href="https://t.me/LifeLight_ru" target="_blank" rel="noopener noreferrer"><img src="/assets/telegram-logo.svg" width="20" height="20" alt="">Наши проекты в Telegram-канале</a><a href="#" class="back-to-top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Жизнь — Свет</span><span>ООО «ГК ВЕСЬ МИР» · ИНН 9703174864 · ОГРН 1247700186722</span><a href="/privacy/">Политика конфиденциальности</a></div></footer>
   </main>
-  <nav class="contact-bar" aria-label="Связаться с нами"><a class="contact-bar__call" href="tel:+79859283799">Позвонить</a><a class="contact-bar__tg" href="https://t.me/lifelightlife" target="_blank" rel="noopener noreferrer">Telegram</a></nav>
+  <nav class="contact-bar" aria-label="Быстрые действия">
+    <a href="tel:+79859283799">Позвонить</a>
+    <a class="contact-bar__tg" href="https://t.me/lifelightlife" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a class="contact-bar__request" href="#request">Обсудить проект</a>
+  </nav>
 
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close round-button" type="button" aria-label="Закрыть окно"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button><div id="dialog-content"></div></dialog>
 
@@ -282,5 +346,6 @@
     <symbol id="moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></symbol>
   </defs></svg>
+  <script src="https://cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script>
 </body>
 </html>

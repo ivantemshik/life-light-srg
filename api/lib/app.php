@@ -12,6 +12,7 @@ const LL_ZONES = ['facade' => 'Фасад и кровля', 'garden' => 'Дер�
 const LL_TIMINGS = ['newyear' => 'К Новому году', 'urgent' => 'Срочно, за 24 часа', 'later' => 'Круглый год, без спешки', 'browsing' => 'Присматривается'];
 const LL_MAX_PHOTOS = 5;
 const LL_MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+const LL_LEAD_REPEAT_SECONDS = 600;
 
 // ---------- Настройки
 
@@ -142,14 +143,17 @@ function ll_query(string $sql, array $params = []): PDOStatement
     return $stmt;
 }
 
-function ll_create_lead(array $lead): array
+function ll_create_lead(array $lead, bool $deduplicate = false): ?array
 {
     $at = ll_now();
+    $repeatSince = $deduplicate ? gmdate('Y-m-d\TH:i:s', time() - LL_LEAD_REPEAT_SECONDS) . '.000Z' : null;
     $cols = ['name', 'contact', 'segment', 'zones', 'timing', 'comment', 'photos', 'source', 'page', 'referrer',
         'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'ym_client_id', 'ip_hash', 'user_agent'];
     $values = array_map(fn($c) => $lead[$c] ?? '', $cols);
-    ll_query('INSERT INTO leads (created_at, updated_at, ' . implode(', ', $cols) . ') VALUES (?, ?, ' . implode(', ', array_fill(0, count($cols), '?')) . ')',
-        array_merge([$at, $at], $values));
+    $insert = ll_query('INSERT INTO leads (created_at, updated_at, ' . implode(', ', $cols) . ') SELECT ?, ?, ' . implode(', ', array_fill(0, count($cols), '?'))
+        . ' WHERE ? IS NULL OR NOT EXISTS (SELECT 1 FROM leads WHERE contact = ? AND created_at >= ?)',
+        array_merge([$at, $at], $values, [$repeatSince, $lead['contact'] ?? '', $repeatSince]));
+    if ($insert->rowCount() === 0) return null;
     $id = (int) ll_db()->lastInsertId();
     ll_add_event($id, 'site', 'created', '');
     return ll_get_lead($id);
@@ -262,11 +266,10 @@ function ll_rate_allow(string $key): bool
     $config = ll_config();
     $window = max(1, (int) $config['rate_limit_window_min']) * 60;
     $now = time();
-    ll_query('DELETE FROM hits WHERE at < ?', [$now - $window]);
-    $count = (int) ll_query('SELECT COUNT(*) FROM hits WHERE key = ?', [$key])->fetchColumn();
-    if ($count >= (int) $config['rate_limit_max']) return false;
-    ll_query('INSERT INTO hits (key, at) VALUES (?, ?)', [$key, $now]);
-    return true;
+    $since = $now - $window;
+    ll_query('DELETE FROM hits WHERE at < ?', [$since]);
+    return ll_query('INSERT INTO hits (key, at) SELECT ?, ? WHERE (SELECT COUNT(*) FROM hits WHERE key = ? AND at >= ?) < CAST(? AS INTEGER)',
+        [$key, $now, $key, $since, (int) $config['rate_limit_max']])->rowCount() === 1;
 }
 
 // ---------- Проверка заявки
@@ -278,12 +281,12 @@ function ll_clean($value, int $max): string
     return mb_substr(trim($text), 0, $max);
 }
 
-function ll_is_contact(string $value): bool
+function ll_normalize_lead_phone($value): ?string
 {
-    $v = trim($value);
-    $digits = preg_replace('/\D/', '', $v) ?? '';
-    if (preg_match('/^[+\d\s()-]+$/u', $v) && strlen($digits) >= 10 && strlen($digits) <= 15) return true;
-    return (bool) preg_match('~^(@|https?://t\.me/)?[a-zA-Z][a-zA-Z0-9_]{4,31}$~', $v);
+    // У краёв те же пробельные символы, что у trim() в форме. Внутри их набор уже.
+    if (!is_string($value) || !preg_match('/\A[\p{Z}\x09-\x0D\x{FEFF}]*+(?:\+7|8)([0-9 \x{00A0}\x{202F}()-]++)[\p{Z}\x09-\x0D\x{FEFF}]*+\z/u', $value, $parts)) return null;
+    $digits = preg_replace('/[^0-9]+/', '', $parts[1]) ?? '';
+    return strlen($digits) === 10 ? '+7' . $digits : null;
 }
 
 function ll_decode_photo($dataUrl): ?array
@@ -320,10 +323,11 @@ function ll_source_of(array $utm, string $referrer, string $page): string
 function ll_validate_lead($body, string $ipHash, string $userAgent): array
 {
     if (!is_array($body)) return ['error' => 'Не удалось прочитать заявку.'];
-    $name = ll_clean($body['name'] ?? '', 80);
-    $contact = ll_clean($body['contact'] ?? '', 80);
-    if (mb_strlen($name) < 2) return ['error' => 'Укажите имя.', 'field' => 'name'];
-    if (!ll_is_contact($contact)) return ['error' => 'Укажите телефон или ник в Telegram.', 'field' => 'contact'];
+    $inputName = array_key_exists('name', $body) ? $body['name'] : '';
+    $name = ll_clean($inputName, 80);
+    $contact = ll_normalize_lead_phone($body['contact'] ?? null);
+    if (!is_string($inputName) || ($name !== '' && mb_strlen($name) < 2)) return ['error' => 'Укажите имя.', 'field' => 'name'];
+    if ($contact === null) return ['error' => 'Введите номер с +7 или 8 и ещё 10 цифрами.', 'field' => 'contact'];
     if (($body['consent'] ?? null) !== true) return ['error' => 'Нужно согласие на обработку персональных данных.', 'field' => 'consent'];
     $segment = is_string($body['segment'] ?? null) && isset(LL_SEGMENTS[$body['segment']]) ? $body['segment'] : 'other';
     $zones = array_values(array_unique(array_filter(is_array($body['zones'] ?? null) ? $body['zones'] : [], fn($z) => is_string($z) && isset(LL_ZONES[$z]))));

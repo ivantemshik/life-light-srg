@@ -30,7 +30,10 @@ check('источник из реферера Яндекса', ($r['lead']['sour
 check('ClientID только цифры', ($r['lead']['ym_client_id'] ?? '') === '17000');
 check('короткое имя отклоняется', (ll_validate_lead(['name' => 'А'] + $good, 'h', '')['field'] ?? '') === 'name');
 check('неверный контакт отклоняется', (ll_validate_lead(['contact' => '123'] + $good, 'h', '')['field'] ?? '') === 'contact');
-check('ник Telegram принимается', ll_is_contact('@life_light'));
+// С 27.11 форма принимает только телефон: +7 или 8 и ещё 10 цифр, имя необязательно
+check('телефон приводится к +7', ll_normalize_lead_phone('+7 900 123-45-67') === '+79001234567' && ll_normalize_lead_phone('8 (900) 123-45-67') === '+79001234567');
+check('ник Telegram и короткий номер не принимаются', ll_normalize_lead_phone('@life_light') === null && ll_normalize_lead_phone('900 123-45-67') === null);
+check('заявка без имени принимается', isset(ll_validate_lead(['name' => ''] + $good, 'h', '')['lead']));
 check('без согласия отклоняется', (ll_validate_lead(['consent' => false] + $good, 'h', '')['field'] ?? '') === 'consent');
 check('не картинка отклоняется', (ll_validate_lead(['photos' => ['data:image/jpeg;base64,' . base64_encode('hello')]] + $good, 'h', '')['field'] ?? '') === 'photos');
 check('больше 5 фото отклоняется', (ll_validate_lead(['photos' => array_fill(0, 6, $jpeg)] + $good, 'h', '')['field'] ?? '') === 'photos');
@@ -71,6 +74,9 @@ check('у каждого админа своя карточка заявки', c
 check('заметка ответом находит заявку в чате любого админа', (int) (ll_find_by_message('222', 70)['id'] ?? 0) === $id && ll_find_by_message('111', 70) === null);
 $second = (int) ll_create_lead($r['lead'])['id'];
 check('если Telegram недоступен, заявка ждёт повторной отправки', !ll_notify_lead($second) && (int) ll_get_lead($second)['tg_notified'] === 0);
+check('повтор с того же номера за 10 минут не создаёт заявку', ll_create_lead($r['lead'], true) === null && ll_create_lead(['contact' => '+79001112233'] + $r['lead'], true) !== null);
+$noName = ll_lead_text(['name' => ''] + ll_get_lead($id));
+check('карточка без имени показывает телефон и не пишет пустое «Имя»', !str_contains($noName, 'Имя:') && str_contains($noName, 'tel:+79001234567'));
 
 check('повторное обновление Telegram не обрабатывается дважды', !ll_update_seen(901) && ll_update_seen(901));
 check('offset сдвигается за последнее обновление и сохраняется', ll_process_updates([['update_id' => 950], ['update_id' => 950], ['update_id' => 951]], 0) === 952 && ll_kv_get('tg_offset') === '952');

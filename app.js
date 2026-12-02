@@ -87,7 +87,7 @@ const services = [
   { title: 'Визуализация', image: 'sketch', text: 'Начинаем с фотографии вашего дома и обсуждения задачи. В день обращения бесплатно готовим несколько вариантов светового оформления и предварительную смету, чтобы вы заранее увидели результат и понимали бюджет. Для новогоднего оформления предлагаем три варианта дизайна.' },
   { title: 'Подбор оборудования', image: 'spotlight', text: 'Подбираем светильники, гирлянды, гибкий неон, профили и системы управления под объект. Для улицы используем профессиональное оборудование с защитой IP65 и выше, каучуковый провод вместо ПВХ и анодированный алюминиевый профиль. Учитываем стиль, условия эксплуатации и ваш бюджет.' },
   { title: 'Монтаж', image: 'installation', text: 'Установку выполняют электрики с допусками к высотным работам и опытом от трёх лет. Крепёж и тросовую систему подбираем с учётом материала фасада, отделку не повреждаем. Восемь монтажей из десяти выполняем за один день, есть приоритетный монтаж за 24 часа. Стоимость фиксируем в договоре до начала работ, оплата по факту.' },
-  { title: 'Гарантия', image: 'groundlight', text: 'Гарантия 12 месяцев на оборудование и монтаж. Все условия прописываем в договоре. После запуска остаёмся на связи по вопросам эксплуатации и сервисного обслуживания; новогодний декор в аренду демонтируем сами.' }
+  { title: 'Гарантия', image: 'groundlight', text: 'Гарантия на оборудование и монтаж — 3 года. Все условия прописываем в договоре. После запуска остаёмся на связи по вопросам эксплуатации и сервисного обслуживания; новогодний декор в аренду демонтируем сами.' }
 ];
 const dialog = $('#detail-dialog');
 const dialogContent = $('#dialog-content');
@@ -257,26 +257,64 @@ document.addEventListener('click', (event) => {
 /* Раскрытие вопроса в FAQ (закрытие не считается) */
 $$('details[data-faq]').forEach((item) => item.addEventListener('toggle', () => { if (item.open) goal('faq_open', { faq_topic: item.dataset.faq }); }));
 
-/* Копирование адреса или телефона в контактах: сам адрес не передаётся */
+/* Копирование контактов: в Метрику передаётся только тип контакта. */
 document.addEventListener('copy', () => {
   const selection = window.getSelection();
   const node = selection && selection.anchorNode;
   const box = node && (node.nodeType === 1 ? node : node.parentElement);
-  if (!box || !box.closest('#contact, footer')) return;
+  if (!box || !box.closest('.hero-phone, #contact, footer')) return;
   const text = String(selection);
   if (text.includes('@')) goal('contact_copy', { copy_target: 'email' });
   else if (/\d[\d\s()+-]{6,}/.test(text)) goal('contact_copy', { copy_target: 'phone' });
 });
 
-/* Видео о компании: первый запуск за визит */
-$('.intro-video__player')?.addEventListener('play', () => { if (onceThisVisit('video_play')) goal('video_play', { video_id: 'company_intro' }); });
+const videoTrack = $('#video-track');
+if (videoTrack) {
+  const videos = $$('video[data-video-id]', videoTrack);
+  const prev = $('#video-prev');
+  const next = $('#video-next');
+  const maxScroll = () => videoTrack.scrollWidth - videoTrack.clientWidth;
+  const updateControls = () => {
+    prev.setAttribute('aria-disabled', videoTrack.scrollLeft <= 1);
+    next.setAttribute('aria-disabled', videoTrack.scrollLeft >= maxScroll() - 1);
+  };
+  const moveVideo = (direction) => {
+    const start = videos[0].offsetLeft;
+    const limit = maxScroll();
+    const points = videos.map(video => Math.min(video.offsetLeft - start, limit));
+    const current = videoTrack.scrollLeft;
+    const target = direction > 0
+      ? points.find(point => point > current + 1)
+      : points.reverse().find(point => point < current - 1);
+    if (target !== undefined) videoTrack.scrollTo({ left: target });
+  };
+
+  $('.intro-video__controls').hidden = false;
+  updateControls();
+  prev.addEventListener('click', () => moveVideo(-1));
+  next.addEventListener('click', () => moveVideo(1));
+  videoTrack.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+
+  videos.forEach(video => video.addEventListener('play', () => {
+    videos.forEach(other => { if (other !== video && !other.paused) other.pause(); });
+    const videoId = video.dataset.videoId;
+    const visitKey = videoId === 'company_intro' ? 'video_play' : `video_play:${videoId}`;
+    if (onceThisVisit(visitKey)) goal('video_play', { video_id: videoId });
+  }));
+  videoTrack.addEventListener('keydown', event => {
+    if (event.target !== videoTrack || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    moveVideo(event.key === 'ArrowRight' ? 1 : -1);
+  });
+}
 
 /* Блок впервые за визит показан на экране: видна половина блока или он занимает половину экрана */
 (() => {
   if (!('IntersectionObserver' in window)) return;
   const blocks = [
-    ['#about', 'about'], ['#before-after', 'before_after'], ['#segments', 'segments'], ['#projects', 'projects'], ['#video', 'intro_video'],
-    ['#services', 'work_scope'], ['#price', 'price'], ['.process', 'steps'], ['#faq', 'faq'], ['#request', 'request_form'],
+    ['#about', 'about'], ['#before-after', 'before_after'], ['#segments', 'segments'], ['#projects', 'projects'],
+    ['#services', 'work_scope'], ['#price', 'price'], ['.process', 'steps'], ['#video', 'intro_video'], ['#faq', 'faq'], ['#request', 'request_form'],
     ['#contact', 'contacts'], ['.footer', 'footer']
   ].map(([selector, id]) => [$(selector), id]).filter(([el]) => el);
   const observer = new IntersectionObserver((entries) => {
@@ -335,165 +373,133 @@ $$('[data-compare]').forEach((box) => {
   if (!store.get('ll_ref', sessionStorage)) store.set('ll_ref', document.referrer.slice(0, 500), sessionStorage);
 })();
 
-/* Форма заявки */
-const form = $('#lead-form');
-const nameInput = $('#f-name');
-const contactInput = $('#f-contact');
-const consentInput = $('#f-consent');
-const photosInput = $('#f-photos');
-const thumbs = $('#f-thumbs');
-const drop = $('.drop', form);
-const photosHelp = $('#f-photos-help');
-const photosHelpText = photosHelp.textContent;
-const status = $('#f-status');
-const submit = $('#f-submit');
-const submitLabel = submit.textContent;
-const MAX_PHOTOS = 5;
-const MAX_SIDE = 1600;
+/* Формы заявки */
+const requestForm = $('#lead-form[data-lead-form]');
 const telegramLink = `<a href="${esc(cfg.telegram || 'https://t.me/lifelightlife')}" target="_blank" rel="noopener noreferrer">напишите нам в Telegram</a>`;
-let photos = [];
-let formStarted = false;
-let sending = false;
 
-// Кнопки «Рассчитать для дома» и «Получить 3 варианта дизайна» заранее отмечают ответы в форме
-$$('[data-preset-segment]').forEach((link) => link.addEventListener('click', () => {
-  const seg = link.dataset.presetSegment;
-  if (seg) { const input = form.querySelector(`input[name="segment"][value="${seg}"]`); if (input) input.checked = true; }
-}));
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href="#request"]');
+  if (link && requestForm) requestForm.dataset.segment = link.dataset.presetSegment || 'other';
+});
 
-const rules = [
-  { input: nameInput, help: $('#f-name-help'), check: (v) => v.trim().length >= 2, message: 'Напишите, как к вам обращаться.' },
-  { input: contactInput, help: $('#f-contact-help'), check: (v) => isContact(v), message: 'Нужен телефон, например +7 900 000-00-00, или ник в Telegram, например @lifelight.' },
-  { input: consentInput, help: $('#f-consent-help'), check: () => consentInput.checked, message: 'Без согласия на обработку данных мы не сможем принять заявку.' }
-];
-function isContact(value) {
-  const v = value.trim();
-  const digits = v.replace(/\D/g, '');
-  if (/^[+\d\s()-]+$/.test(v) && digits.length >= 10 && digits.length <= 15) return true;
-  return /^(@|https?:\/\/t\.me\/)?[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(v);
+function isValidPhone(value) {
+  const phone = value.trim();
+  return /^(?:\+7|8)[0-9 ()\u00a0\u202f-]+$/.test(phone) && phone.replace(/\D/g, '').length === 11;
 }
 function setFieldError(rule, show) {
   const ok = rule.check(rule.input.value);
   rule.input.setAttribute('aria-invalid', String(show && !ok));
   if (show && !ok) { rule.input.setAttribute('aria-describedby', rule.help.id); rule.help.textContent = rule.message; rule.help.classList.add('is-error'); }
-  else { rule.help.textContent = ''; rule.help.classList.remove('is-error'); }
+  else { rule.input.removeAttribute('aria-describedby'); rule.help.textContent = ''; rule.help.classList.remove('is-error'); }
   return ok;
 }
-rules.forEach((rule) => {
-  const evt = rule.input.type === 'checkbox' ? 'change' : 'input';
-  if (rule.input.type !== 'checkbox') rule.input.addEventListener('blur', () => { if (rule.input.value || rule.touched) { rule.touched = true; setFieldError(rule, true); } });
-  rule.input.addEventListener(evt, () => { if (rule.touched) setFieldError(rule, true); });
-});
-form.addEventListener('focusin', () => { if (!formStarted) { formStarted = true; goal('form_start'); } });
-
-function setStatus(html, kind) { status.innerHTML = html; status.className = `form-status${kind ? ` is-${kind}` : ''}`; }
-function setPhotosHelp(text, isError) { photosHelp.textContent = text || photosHelpText; photosHelp.classList.toggle('is-error', Boolean(isError)); }
-
-async function compress(file) {
-  let source;
-  try { source = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-  catch {
-    const url = URL.createObjectURL(file);
-    try { source = await new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = url; }); }
-    finally { URL.revokeObjectURL(url); }
-  }
-  const w = source.width || source.naturalWidth;
-  const h = source.height || source.naturalHeight;
-  const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-  if (source.close) source.close();
-  return canvas.toDataURL('image/jpeg', 0.82);
-}
-function renderThumbs() {
-  thumbs.innerHTML = photos.map((p, i) => `<li><img src="${p.dataUrl}" alt="${esc(p.name)}"><button type="button" data-remove="${i}" aria-label="Убрать фото ${esc(p.name)}">${arrow('close')}</button></li>`).join('');
-}
-thumbs.addEventListener('click', (event) => {
-  const btn = event.target.closest('[data-remove]');
-  if (!btn) return;
-  photos.splice(Number(btn.dataset.remove), 1);
-  renderThumbs(); setPhotosHelp();
-  photosInput.focus();
-});
-async function addFiles(fileList) {
-  const files = [...fileList];
-  if (!files.length) return;
-  const room = MAX_PHOTOS - photos.length;
-  if (room <= 0) { setPhotosHelp(`Можно приложить до ${MAX_PHOTOS} фото. Уберите лишнее, чтобы добавить новое.`, true); return; }
-  const failed = [];
-  setPhotosHelp('Готовим фото…');
-  for (const file of files.slice(0, room)) {
-    if (!file.type.startsWith('image/') && !/\.(heic|heif)$/i.test(file.name)) { failed.push(file.name); continue; }
-    try { photos.push({ name: file.name, dataUrl: await compress(file) }); }
-    catch { failed.push(file.name); }
-  }
-  renderThumbs();
-  if (failed.length) setPhotosHelp(`Не получилось открыть: ${failed.join(', ')}. Пришлите JPG или PNG либо отправьте фото в Telegram.`, true);
-  else if (files.length > room) setPhotosHelp(`Добавили ${room} из ${files.length}: больше ${MAX_PHOTOS} фото приложить нельзя.`, true);
-  else setPhotosHelp(`Фото: ${photos.length} из ${MAX_PHOTOS}.`);
-  if (photos.length) goal('photo_attached', { count: photos.length });
-}
-photosInput.addEventListener('change', () => { addFiles(photosInput.files).finally(() => { photosInput.value = ''; }); });
-['dragenter', 'dragover'].forEach((type) => drop.addEventListener(type, (event) => { event.preventDefault(); drop.classList.add('is-over'); }));
-['dragleave', 'drop'].forEach((type) => drop.addEventListener(type, () => drop.classList.remove('is-over')));
-drop.addEventListener('drop', (event) => { event.preventDefault(); if (event.dataTransfer?.files) addFiles(event.dataTransfer.files); });
 
 function clientId() { return new Promise((resolve) => { if (window.llClientId) window.llClientId(resolve); else resolve(''); }); }
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (sending) return;
-  rules.forEach((rule) => { rule.touched = true; });
-  const results = rules.map((rule) => setFieldError(rule, true));
-  const firstBad = results.indexOf(false);
-  if (firstBad !== -1) { rules[firstBad].input.focus(); setStatus('Проверьте поля, отмеченные выше.', 'error'); goal('form_invalid'); return; }
+$$('[data-lead-form]').forEach((form) => {
+  const contactInput = form.elements.namedItem('contact');
+  const consentInput = form.elements.namedItem('consent');
+  const websiteInput = form.elements.namedItem('website');
+  const submit = $('button[type="submit"]', form);
+  const status = $('.form-status', form);
+  const submitLabel = submit.textContent;
+  const locationParams = { cta_location: ctaLocation(form) };
+  let sending = false;
 
-  const endpoint = String(cfg.apiEndpoint || '').trim();
-  if (!endpoint) { setStatus(`Форма пока не подключена, заявка не отправлена. Пожалуйста, ${telegramLink}.`, 'error'); return; }
-
-  let utm = {};
-  try { utm = JSON.parse(store.get('ll_utm', sessionStorage) || '{}'); } catch { utm = {}; }
-  const payload = {
-    name: nameInput.value.trim(),
-    contact: contactInput.value.trim(),
-    segment: form.elements.segment.value || 'other',
-    comment: $('#f-comment').value.trim(),
-    consent: consentInput.checked,
-    website: $('#f-website').value,
-    photos: photos.map((p) => p.dataUrl),
-    page: window.location.href.slice(0, 500),
-    referrer: store.get('ll_ref', sessionStorage) || document.referrer.slice(0, 500),
-    utm,
-    ymClientId: await clientId()
-  };
-
-  sending = true;
-  submit.style.minWidth = `${submit.offsetWidth}px`;
-  submit.disabled = true; submit.setAttribute('aria-busy', 'true'); submit.textContent = 'Отправляем…';
-  setStatus('');
-  goal('form_submit', { segment: payload.segment, photos: payload.photos.length });
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 45000);
-  try {
-    const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
-    let data = {};
-    try { data = await response.json(); } catch { data = {}; }
-    if (!response.ok || !data.ok) throw new Error(data.error || 'request failed');
-    setStatus(`Заявка №${esc(data.id)} принята. Ответим в течение часа по контакту ${esc(payload.contact)}.`, 'done');
-    goal('lead_sent', { segment: payload.segment, photos: payload.photos.length });
-    form.reset(); photos = []; renderThumbs(); setPhotosHelp();
-    rules.forEach((rule) => { rule.touched = false; setFieldError(rule, false); });
-  } catch (error) {
-    const reason = error.name === 'AbortError' ? 'Сервер долго не отвечает.' : (error.message && error.message !== 'request failed' && !/fetch/i.test(error.message) ? esc(error.message) : 'Заявка не отправлена.');
-    setStatus(`${reason} Попробуйте ещё раз через минуту или ${telegramLink}.`, 'error');
-    goal('lead_error');
-  } finally {
-    clearTimeout(timer);
-    sending = false;
-    submit.disabled = false; submit.removeAttribute('aria-busy'); submit.textContent = submitLabel; submit.style.minWidth = '';
+  const rules = [
+    { input: contactInput, help: $(`#${contactInput.id}-help`, form), check: isValidPhone, message: 'Введите номер с +7 или 8 и ещё 10 цифрами.' },
+    { input: consentInput, help: $(`#${consentInput.id}-help`, form), check: () => consentInput.checked, message: 'Подтвердите согласие на обработку данных.' }
+  ];
+  function setStatus(html, kind) {
+    status.innerHTML = html;
+    status.className = `form-status${kind ? ` is-${kind}` : ''}`;
   }
+
+  rules.forEach((rule) => {
+    const evt = rule.input.type === 'checkbox' ? 'change' : 'input';
+    if (rule.input === contactInput) rule.input.addEventListener('blur', () => {
+      if (rule.input.value || rule.touched) {
+        rule.touched = true;
+        setFieldError(rule, true);
+      }
+    });
+    rule.input.addEventListener(evt, () => {
+      if (rule.touched) setFieldError(rule, true);
+      if (status.classList.contains('is-error')) setStatus('');
+    });
+  });
+  form.addEventListener('focusin', () => goal('form_start', locationParams), { once: true });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const invalid = rules.filter((rule) => {
+      rule.touched = true;
+      return !setFieldError(rule, true);
+    });
+    if (invalid.length) {
+      setStatus('Проверьте отмеченные поля.', 'error');
+      invalid[0].input.focus();
+      goal('form_invalid', locationParams);
+      return;
+    }
+
+    const endpoint = String(cfg.apiEndpoint || '').trim();
+    if (!endpoint) {
+      setStatus(`Форма пока не подключена, заявка не отправлена. Пожалуйста, ${telegramLink}.`, 'error');
+      status.focus();
+      return;
+    }
+
+    let utm = {};
+    try { utm = JSON.parse(store.get('ll_utm', sessionStorage) || '{}'); } catch { utm = {}; }
+    const payload = {
+      contact: contactInput.value.trim(),
+      segment: form.dataset.segment || 'other',
+      consent: consentInput.checked,
+      website: websiteInput.value,
+      page: window.location.href.slice(0, 500),
+      referrer: store.get('ll_ref', sessionStorage) || document.referrer.slice(0, 500),
+      utm
+    };
+
+    sending = true;
+    submit.disabled = true;
+    submit.setAttribute('aria-busy', 'true');
+    submit.textContent = 'Отправляем…';
+    setStatus('');
+    const goalParams = { ...locationParams, segment: payload.segment, photos: 0 };
+    goal('form_submit', goalParams);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      payload.ymClientId = await clientId();
+      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
+      const data = await response.json().catch(() => ({}));
+      const duplicate = response.status === 409 && data?.duplicate === true;
+      if (!duplicate && (!response.ok || !data?.ok)) throw new Error(data?.error || 'request failed');
+      setStatus(duplicate
+        ? 'Заявка с этим номером уже принята.'
+        : `Заявка №${esc(data.id)} принята. Позвоним в течение часа на номер ${esc(payload.contact)}.`, 'done');
+      if (!duplicate) goal('lead_sent', goalParams);
+      form.reset();
+      delete form.dataset.segment;
+      rules.forEach((rule) => { rule.touched = false; setFieldError(rule, false); });
+    } catch (error) {
+      const reason = error.name === 'AbortError' ? 'Сервер долго не отвечает.' : (error.message && error.message !== 'request failed' && !/fetch/i.test(error.message) ? esc(error.message) : 'Заявка не отправлена.');
+      setStatus(`${reason} Попробуйте ещё раз через минуту или ${telegramLink}.`, 'error');
+      status.focus();
+      goal('lead_error', locationParams);
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      submit.disabled = false;
+      submit.removeAttribute('aria-busy');
+      submit.textContent = submitLabel;
+    }
+  });
+  submit.disabled = false;
 });
 
 /* Уведомление о cookie: только когда первый экран прокручен, чтобы не закрывать заголовок */

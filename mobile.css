@@ -9,8 +9,8 @@
   }
   .background-word { display: none; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .hero-panel { padding: 22px 20px 20px; border-radius: 19px; }
-  .header { margin-bottom: 30px; position: relative; }
+  .hero-panel { padding: 22px 20px 32px; border-radius: 19px; }
+  .header { margin-bottom: 30px; position: relative; gap: 4px; }
   .wordmark { font-size: 24px; }
   .menu-toggle {
     display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -36,7 +36,7 @@
   .button { min-height: 48px; font-size: 14px; padding: 13px 24px; }
   .hero .button { min-height: 48px; min-width: 205px; padding: 13px 24px; font-size: 14px; }
   .hero .button .icon { width: 16px; height: 16px; }
-  .stats { gap: 8px; margin-top: 26px; padding-top: 0; }
+  .stats { gap: 8px; margin-top: 42px; padding-top: 0; }
   .stat { padding: 13px 10px 16px; min-height: 144px; border-radius: 12px; }
   .stat img { width: 36px; height: 36px; margin-bottom: 14px; }
   .stat-value { display: flex; align-items: baseline; gap: 3px; font-size: clamp(25px, 7.2vw, 38px); letter-spacing: -.055em; }
@@ -100,6 +100,12 @@
   .step-grid h3 { font-size: 16px; line-height: 1.35; margin-bottom: 9px; }
   .step-grid p { font-size: 14px; line-height: 1.55; max-width: 570px; letter-spacing: 0; }
   .step-grid li:not(:last-child)::after { width: 1px; height: auto; top: 56px; bottom: -16px; left: 22px; right: auto; background: var(--line); }
+
+  .intro-video { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 16px 16px; }
+  .intro-video__copy { padding-inline: 4px; }
+  .intro-video__copy h2 { margin-bottom: 16px; }
+  .intro-video__copy > p { font-size: 15px; max-width: 520px; margin-bottom: 8px; }
+  .intro-video__track { grid-auto-columns: min(80%, 360px); }
 
   .faq { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 0; padding-top: 36px; padding-bottom: 40px; }
   .eyebrow { font-size: 10px; line-height: 1.5; letter-spacing: .1em; margin-bottom: 18px; }
@@ -185,6 +191,8 @@
 @media (max-width: 359px) {
   .hero-panel { padding-left: 16px; padding-right: 16px; }
   .wordmark { font-size: 22px; }
+  .header { gap: 2px; }
+  .header .wordmark { font-size: 20px; }
   .stat { padding: 12px 8px 14px; }
   .stat-value { font-size: 25px; gap: 3px; }
   .stat-value span { font-size: 14px; }
@@ -285,18 +293,8 @@
   .request-facts { gap: 10px; }
   .request-facts li { padding-left: 26px; font-size: 15px; }
   .request-facts li::before { left: 3px; top: 6px; width: 11px; height: 6px; }
-  .lead-form { gap: 20px; padding: 22px 16px 20px; border-radius: 16px; }
-  .chips legend, .field-label { font-size: 13px; margin-bottom: 8px; }
-  .chips-row { gap: 8px; }
-  .chips-row label { padding: 0 16px; font-size: 14px; }
-  .field-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .request .lead-form { padding: 22px 16px 20px; border-radius: 16px; }
   .input { font-size: 16px; padding: 0 14px; }
-  textarea.input { padding: 12px 14px; }
-  .drop { min-height: 88px; font-size: 15px; }
-  .field-check { gap: 10px; font-size: 13px; }
-  .form-foot { gap: 12px; }
-  .form-foot .button { width: 100%; min-height: 50px; padding: 14px 18px; font-size: 14px; }
-  .form-status { font-size: 14px; }
 
   .cookie { left: 10px; right: 10px; bottom: 10px; flex-direction: column; align-items: stretch; max-width: none; padding: 14px; }
   .cookie .button { width: 100%; }
@@ -311,20 +309,22 @@
   .price-terms > div:nth-child(n + 3) { border-top: 0; }
   .factor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .request-copy { padding: 32px 22px 6px; }
-  .lead-form { padding: 26px 24px 22px; }
-  .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .request .lead-form { padding: 26px 24px 22px; }
 }
 
 @media (max-width: 1100px) and (min-width: 901px) {
-  .chips-row label, .pill-switch [role="tab"] { font-size: 13px; }
-  .chips legend, .field-label, .field-check, .form-status { font-size: 12px; }
+  .pill-switch [role="tab"] { font-size: 13px; }
 }
 
-/* Переключатель темы на телефоне */
+/* Действия в шапке на телефоне */
 @media (max-width: 900px) {
-  .menu-toggle { margin: -5px 0 -5px auto; }
+  .header-channel {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 44px; height: 44px; margin: -5px 0 -5px auto; border-radius: 50%;
+  }
+  .menu-toggle { margin: -5px 0; }
   .theme-toggle--hero { display: none; }
-  .theme-toggle--header { display: inline-flex; width: 44px; height: 44px; margin: -5px -4px -5px -10px; background: var(--surface); }
+  .theme-toggle--header { display: inline-flex; width: 44px; height: 44px; margin: -5px -4px -5px 0; background: var(--surface); }
   .theme-toggle--header .icon { width: 18px; height: 18px; }
 }
 
@@ -332,7 +332,7 @@
 @media (max-width: 900px) {
   .contact-channel { margin-top: 4px; }
   .footer-channel { order: 4; margin-left: 0; min-height: 44px; font-size: 12px; gap: 8px; }
-  .footer-channel .icon { width: 12px; height: 12px; }
+  .footer-channel img { width: 18px; height: 18px; }
   .footer-channel + .back-to-top { margin-left: auto; }
 }
 @media (max-width: 360px) {
@@ -351,12 +351,8 @@
   .site-shell > .services .service-grid { margin: 0; }
 }
 
-/* Форма: пустые подсказки под полями не занимают место, чтобы поля не разъезжались */
-@media (max-width: 900px) {
-  .lead-form { gap: 16px; }
-  .lead-form .help:empty, .lead-form .form-status:empty { display: none; }
-  .lead-form .field-row { gap: 16px; }
-  .lead-form .help { min-height: 0; margin-top: 6px; }
+@media (max-width: 359px) {
+  .lead-fields { grid-template-columns: minmax(0,1fr); }
 }
 
 /* Телефон в контактах и подвале на телефоне */
@@ -365,42 +361,34 @@
   .footer-channel + .footer-channel { margin-left: 0; }
 }
 
-/* Закреплённая панель «Позвонить / Telegram» внизу экрана на телефоне */
+/* Быстрые действия внизу экрана */
 @media (max-width: 900px) {
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .cookie { bottom: calc(76px + env(safe-area-inset-bottom)); }
   .contact-bar {
     position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr 1fr; height: 54px; border-radius: 999px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr 1.4fr; height: 54px; border-radius: 999px; overflow: hidden;
     border: 1px solid var(--card-edge); box-shadow: 0 10px 30px var(--bar-shadow);
-    max-width: 560px; margin: 0 auto;
+    max-width: 560px; margin: 0 auto; background: var(--surface);
   }
   .contact-bar a {
-    display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; letter-spacing: 0;
-    text-decoration: none; -webkit-tap-highlight-color: transparent; transition: filter .2s;
+    display: flex; align-items: center; justify-content: center; padding-inline: 5px; text-align: center;
+    font-size: clamp(12px, 3.6vw, 15px); font-weight: 500; line-height: 1.2; transition: filter .2s;
   }
-  .contact-bar__call { color: var(--on-dark); background: linear-gradient(115deg, var(--dark-1), var(--dark-2)); }
-  .contact-bar__tg { color: var(--btn-ink); background: linear-gradient(130deg, var(--btn-1), var(--btn-2)); box-shadow: inset 0 1px 2px var(--btn-shine); }
-  /* В светлой теме кнопка «Позвонить» светлая, без тёмной вставки */
-  :root:not([data-theme="dark"]) .contact-bar__call { color: var(--ink); background: var(--surface); }
+  .contact-bar__tg { border-inline-start: 1px solid var(--line); }
+  .contact-bar__request { color: var(--btn-ink); background: linear-gradient(130deg, var(--btn-1), var(--btn-2)); box-shadow: inset 0 1px 2px var(--btn-shine); }
   .contact-bar a:active { filter: brightness(.92); }
   .contact-bar a:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 999px; }
-}
-
-/* Видео о компании на телефоне и планшете: текст сверху, ролик под ним по центру */
-@media (max-width: 900px) {
-  .intro-video { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 16px 16px; }
-  .intro-video__copy { padding: 0 4px; }
-  .intro-video__copy h2 { font-size: clamp(27px, 7.4vw, 34px); margin-bottom: 16px; }
-  .intro-video__copy > p { font-size: 15px; max-width: 520px; margin-bottom: 8px; }
-  .intro-video__player { width: min(100%, 360px); margin: 0 auto; border-radius: 14px; }
+  .contact-bar .contact-bar__request:focus-visible { outline-color: var(--btn-ink); }
 }
 
 /* «До и после» и «Что входит в работу» на телефоне */
 @media (max-width: 900px) {
   .ba-cta { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 20px; }
   .ba-cta > p { max-width: none; font-size: 15px; }
-  .ba-cta .button { width: 100%; min-height: 50px; padding: 12px 16px; font-size: 14px; }
+  .ba-cta .lead-form { flex: none; }
   .ba-cta + .ba-bottom { margin-top: 20px; padding-top: 0; border-top: 0; }
+  .projects-bottom .lead-form { flex-basis: 100%; margin-inline-start: 0; }
   .service-more { left: 16px; bottom: 15px; height: 31px; font-size: 13px; }
 }
 @media (min-width: 560px) and (max-width: 900px) {

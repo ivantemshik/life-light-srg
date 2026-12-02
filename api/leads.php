@@ -26,7 +26,8 @@ try {
     $result = ll_validate_lead($body, $ipHash, (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     if (isset($result['error'])) { ll_json(422, ['ok' => false, 'error' => $result['error'], 'field' => $result['field'] ?? null]); exit; }
 
-    $lead = ll_create_lead($result['lead']);
+    $lead = ll_create_lead($result['lead'], true);
+    if (!$lead) { ll_json(409, ['ok' => false, 'duplicate' => true, 'error' => 'Заявка с этим номером уже принята.']); exit; }
     $id = (int) $lead['id'];
     try {
         $saved = ll_save_photos($id, $result['photos']);
